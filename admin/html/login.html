@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login & Signup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <!-- LEFT FORM -->
+    <div class="form-box">
+
+      <!-- LOGIN -->
+      <form id="loginForm" class="form active">
+        <h2>Admin</h2>
+        <p>Welcome Back!</p>
+
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+
+        <div class="options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot?</a>
+        </div>
+
+        <button class="btn primary">Login</button>
+
+        <p class="switch">
+          Don’t have an account?
+          <span onclick="showSignup()">Sign up</span>
+        </p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signupForm" class="form">
+        <h2>Create Account</h2>
+        <p>Start your journey</p>
+
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+
+        <button class="btn primary">Sign Up</button>
+
+        <p class="switch">
+          Already have an account?
+          <span onclick="showLogin()">Login</span>
+        </p>
+      </form>
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="image-box">
+      <img src="../images/4.jpg">
+    </div>
+
+  </div>
+</div>
+
+<script>
+    function showSignup() {
+  document.getElementById("loginForm").classList.remove("active");
+  document.getElementById("signupForm").classList.add("active");
+}
+
+function showLogin() {
+  document.getElementById("signupForm").classList.remove("active");
+  document.getElementById("loginForm").classList.add("active");
+}
+
+</script>
+</body>
+</html>

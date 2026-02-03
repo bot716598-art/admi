@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+
+  <link rel="stylesheet" href="../css/products.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+
+  <div class="sidebar-menu">
+    <a href="home.html" >Dashboard</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="orders.html" >Orders</a>
+  </div>
+  <a onclick="confirmLogout()" class="logout-btn">Logout</a>
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+  
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>Products</h1>
+
+    <div class="header-actions">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+        onkeyup="searchProducts()"
+        class="search-input"
+      >
+      <button class="add-btn" onclick="openModal()">+ Add Product</button>
+    </div>
+  </div><!-----card----->
+  <div class="cards">
+    <div class="stat-card">
+      <div class="card-top">
+        <p class="card-title">Customers</p>
+        <span class="trend up">▲ 11%</span>
+      </div>
+      <h3 class="card-value">3,782</h3>
+    </div>
+
+    <div class="stat-card">
+      <div class="card-top">
+        <p class="card-title">Orders</p>
+        <span class="trend down">▼ 9%</span>
+      </div>
+      <h3 class="card-value">5,359</h3>
+    </div>
+
+    <div class="stat-card">
+      <div class="card-top">
+        <p class="card-title">Revenue</p>
+        <span class="trend up">▲ 5%</span>
+      </div>
+      <h3 class="card-value">₹1,28,450</h3>
+    </div>
+
+    <div class="stat-card">
+      <div class="card-top">
+        <p class="card-title">Cancelled</p>
+        <span class="trend down">▼ 2%</span>
+      </div>
+      <h3 class="card-value">142</h3>
+    </div>
+  </div>
+
+<!-- CATEGORY FILTER -->
+<div class="category-filter">
+  <button class="active" onclick="filterCategory('All', this)">All</button>
+  <button onclick="filterCategory('Rice', this)">Rice</button>
+  <button onclick="filterCategory('Oil', this)">Oil</button>
+  <button onclick="filterCategory('Snacks', this)">Snacks</button>
+  <button onclick="filterCategory('Beverages', this)">Beverages</button>
+</div>
+
+  <!-- PRODUCT CARDS -->
+<div class="product-grid" id="productBody"></div>
+
+<!-- MODAL -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Product</h2>
+      <span class="close" onclick="closeModal()">×</span>
+    </div>
+
+    <div class="modal-body">
+
+      <input type="file" id="pimg" accept="image/*">
+
+      <div class="form-grid">
+        <input id="pname" placeholder="Product Name">
+        <input id="pprice" placeholder="Price">
+
+        <input id="pdiscount" placeholder="Discount (%)">
+        <input id="pqty" placeholder="Stock">
+
+        <select id="punit">
+          <option value="">Select Unit</option>
+          <option>1 kg</option>
+          <option>500 g</option>
+          <option>1 L</option>
+        </select>
+      </div>
+
+      <textarea id="pdesc" placeholder="Product Description"></textarea>
+
+      <button class="save-btn" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/products.js"></script>
+</body>
+</html>
